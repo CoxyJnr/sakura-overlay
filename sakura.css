@@ -28,7 +28,7 @@ html,body { background: transparent!important; }
 .controller:is(.custom,.edit,.sakura,.xbox) .trigger {
  top:18px!important;width:91px!important;height:98px!important;
  background-image:var(--sakura-art)!important;background-size:704px 559px!important;
- background-repeat:no-repeat!important;filter:brightness(2.15) saturate(.78);
+ background-repeat:no-repeat!important;filter:brightness(2.4) saturate(.84);
 }
 .controller:is(.custom,.edit,.sakura,.xbox) .trigger.left {
  left:144px!important;background-position:-144px -18px!important;
@@ -40,15 +40,19 @@ html,body { background: transparent!important; }
 }
 .controller:is(.custom,.edit,.sakura,.xbox) .trigger.pressed {opacity:1;}
 .controller:is(.custom,.edit,.sakura,.xbox) .trigger-button {display:none!important;}
-/* Shoulder buttons follow the actual top edge of the artwork. */
+/* Separate, precisely traced pressed shoulder silhouettes; no mirror approximation. */
 .controller:is(.custom,.edit,.sakura,.xbox) .bumper {
- width:155px!important;height:54px!important;top:109px!important;
- clip-path:polygon(0 88%,9% 57%,20% 30%,34% 13%,54% 3%,72% 0,83% 8%,90% 22%,100% 39%,92% 74%,84% 58%,76% 43%,65% 36%,53% 38%,34% 49%,17% 64%);
+ width:704px!important;height:559px!important;left:0!important;top:0!important;
+ transform:none!important;
 }
-.controller:is(.custom,.edit,.sakura,.xbox) .bumper.left {left:113px!important;}
-.controller:is(.custom,.edit,.sakura,.xbox) .bumper.right {left:436px!important;transform:scaleX(-1)!important;}
+.controller:is(.custom,.edit,.sakura,.xbox) .bumper.left {
+ clip-path:path("M 107.8 165.3 C 119 147.3 132.2 132 150.2 123 C 169.2 113.8 194.5 108.5 216.5 108.3 C 236.5 107.2 240.5 113.5 251 122 C 258.5 128.6 265.4 131 268.3 131.4 L 254 153.1 C 247.3 146.5 242.1 137.4 234.9 133.8 C 228.5 130.1 224.1 128.8 217.2 129 C 207.4 129.1 201 129.3 190 131.6 C 177 134.1 167.2 136.6 154 139.5 C 135.7 145 121.8 155.1 107.8 165.3 Z");
+}
+.controller:is(.custom,.edit,.sakura,.xbox) .bumper.right {
+ clip-path:path("M 433.6 131.4 C 445 131.5 454.2 116.2 468.2 110.8 C 484.8 105.4 503.6 110 520.9 113 C 540.6 117.8 557.8 123.9 569.5 133.2 C 581.2 143.2 592.2 158.1 596.5 167.1 C 580.7 156.6 566.5 147.5 551.5 142.2 C 531.2 135.8 513.2 131.7 494.7 129.5 C 482.8 128.2 473.9 128.3 466.9 135.2 C 460 141.3 454.7 149.5 451.4 153.2 Z");
+}
 .controller:is(.custom,.edit,.sakura,.xbox) .bumper.pressed {
- background:linear-gradient(180deg,#f4bedc,#bb81ac)!important;
+ background:linear-gradient(180deg,#f4c5df 108px,#e9acd1 137px,#cf94ba 168px)!important;
 }
 /* Warm, bright sakura press fill; no idle glow. */
 .controller:is(.custom,.edit,.sakura,.xbox) .button {
@@ -86,25 +90,35 @@ html,body { background: transparent!important; }
  left:258px!important;top:324px!important;width:50px!important;height:34px!important;
  clip-path:polygon(0 50%,33% 0,93% 0,100% 9%,100% 91%,93% 100%,33% 100%);
 }
-/* Separate moving caps retain the slightly wider outer sockets in the artwork. */
+/* Fixed sockets with independent, slightly smaller, three-dimensional caps.
+   GamepadViewer controls native stick translation; never override its inline transform.
+   The standalone player additionally supplies direction-sensitive perspective tilt. */
 .controller:is(.custom,.edit,.sakura,.xbox) .sticks {z-index:3;}
 .controller:is(.custom,.edit,.sakura,.xbox) .sticks::before,
 .controller:is(.custom,.edit,.sakura,.xbox) .sticks::after {
- content:"";position:absolute;width:88px;height:88px;border-radius:50%;
- background:radial-gradient(circle,#242228,#151318 72%,#111015 100%);pointer-events:none;
+ content:"";position:absolute;width:104px;height:104px;border-radius:50%;
+ background:radial-gradient(circle at 48% 42%,#24212a 0%,#100e15 48%,#0a090e 76%,#211b26 96%);
+ box-shadow:inset 0 2px 6px #000c,inset 0 -1px 1px #85748735;pointer-events:none;
 }
-.controller:is(.custom,.edit,.sakura,.xbox) .sticks::before {left:137.5px;top:197.5px;}
-.controller:is(.custom,.edit,.sakura,.xbox) .sticks::after {left:410px;top:300.5px;}
+.controller:is(.custom,.edit,.sakura,.xbox) .sticks::before {left:129.5px;top:189.5px;}
+.controller:is(.custom,.edit,.sakura,.xbox) .sticks::after {left:402px;top:292.5px;}
 .controller:is(.custom,.edit,.sakura,.xbox) .stick {
- position:absolute;display:block!important;width:86px!important;height:86px!important;
+ position:absolute;display:block!important;width:80px!important;height:80px!important;
  border-radius:50%;background-image:var(--sakura-art)!important;
- background-size:704px 559px!important;background-repeat:no-repeat!important;
- opacity:1!important;z-index:2;box-shadow:0 1px 2px #0007;
+ background-size:654.8837px 520.0000px!important;background-repeat:no-repeat!important;
+ opacity:1!important;z-index:2;transform-origin:center;backface-visibility:hidden;
+ box-shadow:var(--stick-shadow-x,0px) var(--stick-shadow-y,3px) 0 1px #120e17,0 4px 6px #08060baa;
+ will-change:transform;
 }
-.controller:is(.custom,.edit,.sakura,.xbox) .stick.left {left:138.5px;top:198.5px;background-position:-138.5px -198.5px!important;}
-.controller:is(.custom,.edit,.sakura,.xbox) .stick.right {left:411px;top:301.5px;background-position:-411px -301.5px!important;}
+.controller:is(.custom,.edit,.sakura,.xbox) .stick.left {left:141.5px;top:201.5px;background-position:-128.8372px -184.6512px!important;}
+.controller:is(.custom,.edit,.sakura,.xbox) .stick.right {left:414px;top:304.5px;background-position:-382.3256px -280.4651px!important;}
+.controller:is(.custom,.edit,.sakura,.xbox) .stick::before {
+ content:"";position:absolute;inset:1px;border-radius:50%;pointer-events:none;
+ background:linear-gradient(var(--stick-light-angle,145deg),rgba(255,239,250,.12),transparent 43%,rgba(8,5,14,.25));
+ box-shadow:inset 0 1px 2px #f5d8ee30,inset 0 -1px 3px #130f17b8;
+}
 .controller:is(.custom,.edit,.sakura,.xbox) .stick.pressed {
- box-shadow:0 0 5px #edacd5b0,inset 0 0 0 1.5px #ffe2f4;
+ box-shadow:var(--stick-shadow-x,0px) var(--stick-shadow-y,3px) 0 1px #120e17,0 0 6px #edacd5b0,inset 0 0 0 1.5px #ffe2f4;
 }
 .controller:is(.custom,.edit,.sakura,.xbox) .stick.pressed::after {
  content:"";position:absolute;inset:2px;border-radius:50%;
