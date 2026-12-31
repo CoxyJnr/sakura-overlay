@@ -96,12 +96,15 @@ html,body { background: transparent!important; }
 .controller:is(.custom,.edit,.sakura,.xbox) .sticks {z-index:3;}
 .controller:is(.custom,.edit,.sakura,.xbox) .sticks::before,
 .controller:is(.custom,.edit,.sakura,.xbox) .sticks::after {
- content:"";position:absolute;width:104px;height:104px;border-radius:50%;
- background:radial-gradient(circle at 48% 42%,#24212a 0%,#100e15 48%,#0a090e 76%,#211b26 96%);
- box-shadow:inset 0 2px 6px #000c,inset 0 -1px 1px #85748735;pointer-events:none;
+ content:"";position:absolute;width:124px;height:124px;border-radius:50%;
+ background-image:radial-gradient(circle 49px at center,#24212a 0%,#100e15 49%,#0a090e 76%,#211b26 96%,transparent 100%),var(--sakura-art);
+ background-size:124px 124px,661.760px 525.460px;
+ background-repeat:no-repeat;pointer-events:none;
+ -webkit-mask-image:radial-gradient(circle 62px at center,#000 0 55px,transparent 62px);
+ mask-image:radial-gradient(circle 62px at center,#000 0 55px,transparent 62px);
 }
-.controller:is(.custom,.edit,.sakura,.xbox) .sticks::before {left:129.5px;top:189.5px;}
-.controller:is(.custom,.edit,.sakura,.xbox) .sticks::after {left:402px;top:292.5px;}
+.controller:is(.custom,.edit,.sakura,.xbox) .sticks::before {left:119.5px;top:179.5px;background-position:0 0,-108.610px -165.010px;}
+.controller:is(.custom,.edit,.sakura,.xbox) .sticks::after {left:392px;top:282.5px;background-position:0 0,-364.760px -261.830px;}
 .controller:is(.custom,.edit,.sakura,.xbox) .stick {
  position:absolute;display:block!important;width:80px!important;height:80px!important;
  border-radius:50%;background-image:var(--sakura-art)!important;
