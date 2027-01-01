@@ -1,4 +1,4 @@
-/* Nexo Sakura • DualSense appearance • GPV DS4 white base
+/* Nexo Sakura • DualSense appearance • GPV DS4 white base • press polish v2
    Original user-requested custom artwork. All artwork embedded in this one file.
    GPV retains its native stick transforms, analog trigger pressure and deadzone.
    Use Edit CSS URL, not Custom CSS URL. */
@@ -25,26 +25,37 @@ html,body{background:transparent!important;}
  opacity:1!important;background:var(--nexo-press)!important;
 }
 .controller.ds4 :is(.trigger-button,.quadrant,.wheels,.fstick,.clear){display:none!important;}
+.controller.ds4:not(.disconnected) :is(.trigger,.bumper,.button,.face,.back,.start,.meta,.touchpad){display:block!important;}
 /* Analog triggers use GPV's inline opacity; no !important here. */
-.controller.ds4 .trigger {opacity:0; background:linear-gradient(160deg,#ffe0f0b0,#e5a5d39c)!important;mix-blend-mode:screen;}
+.controller.ds4 .trigger {opacity:0; background:linear-gradient(155deg,#ffe1efba 0%,#dc9fcdb3 100%)!important;mix-blend-mode:screen;}
 .controller.ds4 .trigger.pressed {opacity:1;}
-.controller.ds4 .trigger.left {left:101.34px!important;top:4.20px!important;width:126.54px!important;height:69.31px!important;right:auto!important;bottom:auto!important;clip-path:polygon(0% 90%,7% 62%,17% 35%,30% 15%,44% 4%,56% 0%,68% 4%,80% 12%,88% 29%,94% 53%,100% 91%,94% 99%,79% 93%,63% 83%,43% 84%,21% 92%,6% 100%);}
-.controller.ds4 .trigger.right {left:578.64px!important;top:4.20px!important;width:126.54px!important;height:69.31px!important;right:auto!important;bottom:auto!important;clip-path:polygon(0% 91%,5% 53%,12% 29%,20% 12%,32% 4%,44% 0%,56% 4%,70% 15%,83% 35%,93% 62%,100% 90%,94% 100%,79% 92%,57% 84%,37% 83%,21% 93%,7% 99%);}
-.controller.ds4 .bumper.left {left:97.67px!important;top:53.03px!important;width:128.64px!important;height:28.35px!important;right:auto!important;bottom:auto!important;clip-path:polygon(0% 95%,6% 67%,23% 43%,44% 21%,68% 5%,83% 0%,94% 10%,100% 35%,80% 47%,56% 60%,28% 78%,4% 100%);}
-.controller.ds4 .bumper.right {left:579.69px!important;top:53.03px!important;width:128.64px!important;height:28.35px!important;right:auto!important;bottom:auto!important;clip-path:polygon(0% 35%,6% 10%,17% 0%,32% 5%,56% 21%,77% 43%,94% 67%,100% 95%,96% 100%,72% 78%,44% 60%,20% 47%);}
+.controller.ds4 .trigger.left {left:99.77px!important;top:0.00px!important;width:128.12px!important;height:67.74px!important;right:auto!important;bottom:auto!important;clip-path:path("M 6.31 62.75 C 11.24 46.95 19.64 28.19 33.95 15.85 C 48.76 3.52 71.96 4.01 85.77 7.47 C 102.06 11.90 112.42 23.75 118.84 44.97 L 122.79 61.75 C 117.36 52.87 112.42 48.43 106.01 47.44 C 82.31 44.48 57.14 47.44 34.94 52.38 C 20.62 55.34 12.73 59.29 6.31 62.75 Z");}
+.controller.ds4 .trigger.right {left:576.54px!important;top:0.00px!important;width:129.17px!important;height:68.26px!important;right:auto!important;bottom:auto!important;clip-path:path("M 5.85 61.77 C 10.78 43.51 17.69 21.30 32.01 10.93 C 44.35 1.55 66.07 3.53 80.38 7.97 C 98.65 13.40 113.45 36.10 123.32 63.25 C 116.41 59.30 106.54 55.84 94.69 52.88 C 72.97 47.95 47.31 45.49 28.06 47.46 C 16.71 48.94 11.77 53.87 5.85 61.77 Z");}
+.controller.ds4 .bumper.left {left:105.02px!important;top:53.03px!important;width:106.07px!important;height:28.35px!important;right:auto!important;bottom:auto!important;clip-path:path("M 2.10 19.96 C 8.40 14.18 22.57 8.93 38.85 5.25 C 55.65 1.05 74.56 0.53 88.74 1.58 C 97.14 1.58 102.39 3.15 103.44 7.35 L 103.96 11.03 C 79.28 12.61 52.50 15.23 29.40 21.01 C 18.37 23.63 8.92 25.21 2.10 26.78 Z");}
+.controller.ds4 .bumper.right {left:595.44px!important;top:53.56px!important;width:103.97px!important;height:27.30px!important;right:auto!important;bottom:auto!important;clip-path:path("M 1.58 11.03 L 2.10 6.82 C 2.10 3.67 6.30 2.62 11.55 2.10 C 25.21 0.00 44.63 2.10 63.54 6.30 C 82.44 10.50 95.57 15.75 100.82 19.43 L 101.87 25.20 C 77.71 20.48 57.76 17.33 37.81 15.23 C 23.11 13.65 10.50 12.08 1.58 11.03 Z");}
+/* Bumper-only highlights: preserve the dark seam above and the shell below.
+   The existing curved shoulder bevel is still faintly visible. */
+.controller.ds4 .bumper.pressed {
+ background:linear-gradient(180deg,#fbe1edcc 0%,#ecb6d3d9 54%,#bd87b1df 100%)!important;
+}
 /* a=cross, b=circle, x=square, y=triangle (standard mapping). */
 .controller.ds4 .button {border-radius:50%!important;}
 .controller.ds4 .button.pressed {box-shadow:inset 0 0 0 1px #ffeaf2,0 0 4px #dca9cf70!important;}
-.controller.ds4 .button.y {left:631.15px!important;top:116.57px!important;width:50.41px!important;height:49.36px!important;right:auto!important;bottom:auto!important;--nexo-glyph:"△";}
-.controller.ds4 .button.x {left:584.94px!important;top:163.30px!important;width:49.88px!important;height:50.93px!important;right:auto!important;bottom:auto!important;--nexo-glyph:"□";}
-.controller.ds4 .button.b {left:680.51px!important;top:163.30px!important;width:50.41px!important;height:50.93px!important;right:auto!important;bottom:auto!important;--nexo-glyph:"○";}
-.controller.ds4 .button.a {left:631.15px!important;top:211.61px!important;width:50.41px!important;height:50.93px!important;right:auto!important;bottom:auto!important;--nexo-glyph:"×";}
-.controller.ds4 .button.pressed::after{content:var(--nexo-glyph);position:absolute;inset:0;display:grid;place-items:center;font:500 39px/1 Arial,sans-serif;color:#4f3147;}
+.controller.ds4 .button.y {left:632.99px!important;top:118.41px!important;width:45.68px!important;height:45.68px!important;right:auto!important;bottom:auto!important;--nexo-glyph:"△";}
+.controller.ds4 .button.x {left:585.99px!important;top:165.93px!important;width:46.21px!important;height:46.21px!important;right:auto!important;bottom:auto!important;--nexo-glyph:"□";}
+.controller.ds4 .button.b {left:682.87px!important;top:166.19px!important;width:46.21px!important;height:46.21px!important;right:auto!important;bottom:auto!important;--nexo-glyph:"○";}
+.controller.ds4 .button.a {left:633.25px!important;top:214.23px!important;width:46.21px!important;height:46.21px!important;right:auto!important;bottom:auto!important;--nexo-glyph:"×";}
+/* Pure CSS symbols stay visible regardless of installed fonts. */
+.controller.ds4 .button.pressed::after{content:"";position:absolute;inset:0;margin:auto;display:block;width:23px;height:23px;box-sizing:border-box;color:#4f3147;background:none;pointer-events:none;}
+.controller.ds4 .button.x.pressed::after{border:3px solid #4f3147;border-radius:1px;}
+.controller.ds4 .button.b.pressed::after{border:3px solid #4f3147;border-radius:50%;}
+.controller.ds4 .button.a.pressed::after{background:linear-gradient(45deg,transparent 44%,#4f3147 45% 55%,transparent 56%),linear-gradient(-45deg,transparent 44%,#4f3147 45% 55%,transparent 56%);}
+.controller.ds4 .button.y.pressed::after{width:27px;height:24px;background:#4f3147;clip-path:polygon(evenodd,50% 0%,100% 100%,0% 100%,50% 0%,50% 24%,19% 86%,81% 86%,50% 24%);}
 /* Independent inward-pointed D-pad segments. */
-.controller.ds4 .face.up {left:132.32px!important;top:123.92px!important;width:44.11px!important;height:52.51px!important;right:auto!important;bottom:auto!important;clip-path:polygon(18% 0%,82% 0%,97% 12%,100% 30%,100% 55%,86% 76%,50% 100%,14% 76%,0% 55%,0% 30%,3% 12%);}
-.controller.ds4 .face.down {left:132.32px!important;top:194.81px!important;width:44.11px!important;height:53.03px!important;right:auto!important;bottom:auto!important;clip-path:polygon(50% 0%,85% 24%,100% 44%,100% 74%,96% 88%,82% 100%,18% 100%,4% 88%,0% 74%,0% 44%,15% 24%);}
-.controller.ds4 .face.left {left:92.41px!important;top:162.25px!important;width:53.03px!important;height:46.21px!important;right:auto!important;bottom:auto!important;clip-path:polygon(14% 0%,55% 0%,77% 18%,100% 50%,77% 82%,55% 100%,14% 100%,4% 90%,0% 72%,0% 28%,4% 10%);}
-.controller.ds4 .face.right {left:162.78px!important;top:162.25px!important;width:53.56px!important;height:46.21px!important;right:auto!important;bottom:auto!important;clip-path:polygon(45% 0%,85% 0%,96% 10%,100% 28%,100% 72%,96% 90%,85% 100%,45% 100%,23% 82%,0% 50%,23% 18%);}
+.controller.ds4 .face.up {left:131.27px!important;top:121.82px!important;width:45.68px!important;height:55.66px!important;right:auto!important;bottom:auto!important;clip-path:path("M 23.10 3.15 C 35.71 3.15 43.06 7.88 43.06 16.28 L 43.06 26.78 C 43.06 34.65 37.81 39.91 26.78 50.41 Q 23.10 53.56 19.43 50.41 L 8.40 39.91 C 4.20 35.70 2.63 33.08 2.63 26.78 L 2.63 16.28 C 2.63 7.35 9.98 3.15 23.10 3.15 Z");}
+.controller.ds4 .face.down {left:131.27px!important;top:193.23px!important;width:45.68px!important;height:55.66px!important;right:auto!important;bottom:auto!important;clip-path:path("M 23.10 3.68 Q 25.20 3.68 27.83 6.83 L 37.81 16.80 Q 43.06 22.58 43.06 28.88 L 43.06 41.48 C 42.53 50.41 35.71 53.03 23.10 53.03 C 10.50 53.03 3.15 48.83 3.15 41.48 L 3.15 28.88 Q 3.15 21.00 8.40 16.28 L 18.38 6.83 Q 21.00 3.68 23.10 3.68 Z");}
+.controller.ds4 .face.left {left:91.36px!important;top:161.73px!important;width:55.13px!important;height:46.21px!important;right:auto!important;bottom:auto!important;clip-path:path("M 3.15 23.10 C 3.15 11.02 6.83 3.15 15.76 3.15 L 26.78 3.15 Q 35.71 3.15 42.01 9.97 L 50.94 19.42 Q 54.61 23.10 50.94 26.77 L 42.01 36.23 Q 36.23 43.58 26.78 43.58 L 15.76 43.58 C 6.83 43.58 3.15 36.75 3.15 23.10 Z");}
+.controller.ds4 .face.right {left:160.67px!important;top:161.73px!important;width:56.71px!important;height:46.21px!important;right:auto!important;bottom:auto!important;clip-path:path("M 3.16 19.42 L 14.18 9.45 Q 21.53 3.15 29.93 3.15 L 39.91 3.15 C 48.31 3.15 53.04 10.50 53.04 23.10 C 53.04 35.70 48.31 43.58 39.91 43.58 L 29.41 43.58 Q 21.01 43.58 14.18 36.75 L 3.16 26.77 Q -0.52 23.10 3.16 19.42 Z");}
 /* Native GPV movement: the position rules are deliberately not !important.
    The fixed cup covers each baked-in thumb cap; only the isolated moving cap
    samples the original textured artwork, preserving its bevel. */
@@ -73,9 +84,10 @@ html,body{background:transparent!important;}
 .controller.ds4 .back {left:202.68px!important;top:100.82px!important;width:19.43px!important;height:34.13px!important;right:auto!important;bottom:auto!important;border-radius:28px!important;transform:rotate(-19deg);}
 .controller.ds4 .start {left:583.37px!important;top:100.82px!important;width:19.43px!important;height:34.13px!important;right:auto!important;bottom:auto!important;border-radius:28px!important;transform:rotate(19deg);}
 .controller.ds4 .meta {left:382.26px!important;top:272.52px!important;width:42.01px!important;height:41.48px!important;right:auto!important;bottom:auto!important;border-radius:50%!important;}
+.controller.ds4 :is(.back,.start).pressed {background:#f6bcdbcb!important;}
 .controller.ds4 .meta.pressed {background:#f4bfdb65!important;box-shadow:0 0 6px #efd2e7!important;}
-.controller.ds4 .touchpad {left:238.91px!important;top:59.86px!important;width:327.65px!important;height:149.65px!important;right:auto!important;bottom:auto!important;clip-path:polygon(4% 0,96% 0,100% 8%,90% 82%,86% 95%,80% 100%,20% 100%,14% 95%,10% 82%,0 8%);}
-.controller.ds4 .touchpad.pressed {background:#eeb9d675!important;}
+.controller.ds4 .touchpad {left:236.29px!important;top:58.81px!important;width:331.85px!important;height:150.70px!important;right:auto!important;bottom:auto!important;clip-path:path("M 17.32 2.10 L 315.57 2.10 Q 329.22 2.10 327.65 17.33 L 300.87 119.19 Q 294.57 143.35 271.99 147.55 L 61.43 147.55 Q 39.38 146.50 29.93 125.49 L 4.20 17.33 Q 2.10 3.67 17.32 2.10 Z");}
+.controller.ds4 .touchpad.pressed {background:#eeb9d64f!important;}
 /* A disconnected controller uses the native connection state, rendered over
    the artwork rather than an unrelated red DS4 silhouette. */
 .controller.ds4.disconnected{filter:grayscale(.65) brightness(.62);}
