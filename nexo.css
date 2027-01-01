@@ -33,6 +33,8 @@ html,body{background:transparent!important;}
 .controller.ds4 .trigger.right {left:576.54px!important;top:0.00px!important;width:129.17px!important;height:68.26px!important;right:auto!important;bottom:auto!important;clip-path:path("M 5.85 61.77 C 10.78 43.51 17.69 21.30 32.01 10.93 C 44.35 1.55 66.07 3.53 80.38 7.97 C 98.65 13.40 113.45 36.10 123.32 63.25 C 116.41 59.30 106.54 55.84 94.69 52.88 C 72.97 47.95 47.31 45.49 28.06 47.46 C 16.71 48.94 11.77 53.87 5.85 61.77 Z");}
 .controller.ds4 .bumper.left {left:105.02px!important;top:53.03px!important;width:106.07px!important;height:28.35px!important;right:auto!important;bottom:auto!important;clip-path:path("M 2.10 19.96 C 8.40 14.18 22.57 8.93 38.85 5.25 C 55.65 1.05 74.56 0.53 88.74 1.58 C 97.14 1.58 102.39 3.15 103.44 7.35 L 103.96 11.03 C 79.28 12.61 52.50 15.23 29.40 21.01 C 18.37 23.63 8.92 25.21 2.10 26.78 Z");}
 .controller.ds4 .bumper.right {left:595.44px!important;top:53.56px!important;width:103.97px!important;height:27.30px!important;right:auto!important;bottom:auto!important;clip-path:path("M 1.58 11.03 L 2.10 6.82 C 2.10 3.67 6.30 2.62 11.55 2.10 C 25.21 0.00 44.63 2.10 63.54 6.30 C 82.44 10.50 95.57 15.75 100.82 19.43 L 101.87 25.20 C 77.71 20.48 57.76 17.33 37.81 15.23 C 23.11 13.65 10.50 12.08 1.58 11.03 Z");}
+/* GPV's DS4 base mirrors R1 (rotateY 180deg); this artwork is already drawn the right way round. */
+.controller.ds4 .bumper.right {transform:none!important;}
 /* Bumper-only highlights: preserve the dark seam above and the shell below.
    The existing curved shoulder bevel is still faintly visible. */
 .controller.ds4 .bumper.pressed {
